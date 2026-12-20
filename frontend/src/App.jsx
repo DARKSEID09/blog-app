@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import "./App.css";
 
-const API_URL = "http://localhost:5001/api";
+const API_URL = "https://blog-app-backend-0rbk.onrender.com/api";
 
 function App() {
   const [posts, setPosts] = useState([]);
