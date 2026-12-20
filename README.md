@@ -35,17 +35,17 @@ A full-stack blogging application built with React, Node.js, Express, and Postgr
 ```text
 blog-app/
 +-- backend/
-¦   +-- config/
-¦   +-- controllers/
-¦   +-- routes/
-¦   +-- server.js
-¦   +-- .gitignore
+ï¿½   +-- config/
+ï¿½   +-- controllers/
+ï¿½   +-- routes/
+ï¿½   +-- server.js
+ï¿½   +-- .gitignore
 +-- frontend/
-¦   +-- src/
-¦       +-- App.jsx
-¦       +-- App.css
-¦       +-- index.css
-¦       +-- main.jsx
+ï¿½   +-- src/
+ï¿½       +-- App.jsx
+ï¿½       +-- App.css
+ï¿½       +-- index.css
+ï¿½       +-- main.jsx
 +-- .gitignore
 
 ## Run Locally
