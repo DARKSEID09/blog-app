@@ -2,7 +2,17 @@
 
 A full-stack blogging application built with React, Node.js, Express, and PostgreSQL.
 
-## Features
+## 🌐 Live Demo
+
+[Visit My Blog App](https://blog-app-frontend-ten-black.vercel.app/)
+
+## 📸 Screenshots
+
+### Blog Post and Comments
+
+![Blog Post](screenshots/blog-post.png)
+
+## ✨ Features
 
 - Create blog posts
 - View all blog posts
@@ -14,7 +24,7 @@ A full-stack blogging application built with React, Node.js, Express, and Postgr
 - PostgreSQL database relationships
 - Automatic comment deletion when a post is deleted
 
-## Technologies Used
+## 🛠️ Technologies Used
 
 ### Frontend
 - React
@@ -30,74 +40,90 @@ A full-stack blogging application built with React, Node.js, Express, and Postgr
 - CORS
 - dotenv
 
-## Project Structure
+## 📁 Project Structure
 
 ```text
 blog-app/
-+-- backend/
-�   +-- config/
-�   +-- controllers/
-�   +-- routes/
-�   +-- server.js
-�   +-- .gitignore
-+-- frontend/
-�   +-- src/
-�       +-- App.jsx
-�       +-- App.css
-�       +-- index.css
-�       +-- main.jsx
-+-- .gitignore
+├── backend/
+│   ├── config/
+│   ├── controllers/
+│   ├── routes/
+│   ├── server.js
+│   ├── package.json
+│   └── .gitignore
+├── frontend/
+│   ├── src/
+│   │   ├── App.jsx
+│   │   ├── App.css
+│   │   ├── index.css
+│   │   └── main.jsx
+│   ├── package.json
+│   └── .gitignore
+├── screenshots/
+│   └── blog-post.png
+└── .gitignore
+```
 
-## Run Locally
+## ⚙️ Run Locally
 
 ### 1. Backend
 
+```bash
 cd backend
 npm install
-node server.js
+npm start
+```
 
-Backend runs at http://localhost:5001.
+Backend runs at `http://localhost:5001`.
+
+Configure your PostgreSQL credentials in the backend `.env` file.
 
 ### 2. Frontend
 
 Open another terminal:
 
+```bash
 cd frontend
 npm install
 npm run dev
+```
 
-Frontend runs at http://localhost:5173.
+Frontend runs at `http://localhost:5173`.
 
-## Database
+## 🗄️ Database
 
-Database name: blog_app
+Database name: `blog_app`
 
 Tables:
-- posts
-- comments
+- `posts`
+- `comments`
 
-Each post can have multiple comments. Comments are connected to posts through post_id.
+Each post can have multiple comments. Comments are connected to posts through `post_id`.
 
-## API Endpoints
+Deleting a post automatically deletes its associated comments using PostgreSQL's `ON DELETE CASCADE`.
+
+## 🔗 API Endpoints
 
 ### Posts
 
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | /api/posts | Get all posts |
-| GET | /api/posts/:id | Get one post |
-| POST | /api/posts | Create a post |
-| PUT | /api/posts/:id | Update a post |
-| DELETE | /api/posts/:id | Delete a post |
+| GET | `/api/posts` | Get all posts |
+| GET | `/api/posts/:id` | Get one post |
+| POST | `/api/posts` | Create a post |
+| PUT | `/api/posts/:id` | Update a post |
+| DELETE | `/api/posts/:id` | Delete a post |
 
 ### Comments
 
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | /api/comments/:postId | Get post comments |
-| POST | /api/comments/:postId | Add a comment |
-| DELETE | /api/comments/:id | Delete a comment |
+| GET | `/api/comments/:postId` | Get post comments |
+| POST | `/api/comments/:postId` | Add a comment |
+| DELETE | `/api/comments/:id` | Delete a comment |
 
-## Author
+## 👨‍💻 Author
 
 Created as part of my full-stack web development learning journey.
+
+**GitHub:** [DARKSEID09](https://github.com/DARKSEID09)
