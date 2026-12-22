@@ -23,9 +23,14 @@ app.get("/", (req, res) => {
 app.use("/api/posts", postRoutes);
 app.use("/api/comments", commentRoutes);
 
-// Start server
+// Start server only when this file is run directly
 const PORT = process.env.PORT || 5001;
 
-app.listen(PORT, () => {
-    console.log(`Blog server running on port ${PORT}`);
-});
+if (require.main === module) {
+    app.listen(PORT, () => {
+        console.log(`Blog server running on port ${PORT}`);
+    });
+}
+
+// Export Express app for testing
+module.exports = app;
