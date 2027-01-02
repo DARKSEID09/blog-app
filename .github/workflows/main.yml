@@ -2,17 +2,73 @@ name: Blog App CI
 
 on:
   push:
-    branches: [main]
   pull_request:
-    branches: [main]
 
 jobs:
-  welcome:
+  test:
     runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: blog_app
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d blog_app"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Confirm workflow is running
-        run: echo "GitHub Actions is working successfully!"
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+
+      - name: Install dependencies
+        working-directory: backend
+        run: npm ci
+
+      - name: Initialize test database
+        working-directory: backend
+        env:
+          PGHOST: localhost
+          PGPORT: 5432
+          PGUSER: postgres
+          PGPASSWORD: postgres
+          PGDATABASE: blog_app
+        run: |
+          node -e '
+          const fs = require("fs");
+          const { Client } = require("pg");
+
+          (async () => {
+            const client = new Client();
+            await client.connect();
+            await client.query(fs.readFileSync("database/init.sql", "utf8"));
+            await client.end();
+            console.log("Test database initialized successfully!");
+          })().catch(error => {
+            console.error(error);
+            process.exit(1);
+          });
+          '
+
+      - name: Run Jest tests
+        working-directory: backend
+        env:
+          DB_USER: postgres
+          DB_HOST: localhost
+          DB_NAME: blog_app
+          DB_PASSWORD: postgres
+          DB_PORT: 5432
+        run: npm test -- --runInBand
